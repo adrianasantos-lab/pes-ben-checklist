@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fechamento de Benefícios 2026 · Nu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+:root{
+  --nu:#820AD1;--nu-lt:#F2E6FA;--nu-md:#C06BE0;--nu-dk:#5A0A9E;
+  --black:#1A1A1A;--g1:#F7F7F7;--g2:#EEEEEE;--g3:#CCCCCC;--g4:#888888;--g5:#555555;
+  --white:#FFFFFF;
+  --green:#1DB954;--green-lt:#E8F8EE;
+  --yellow:#F59E0B;--yellow-lt:#FEF3C7;
+  --red:#E53935;--red-lt:#FDEDED;
+  --blue:#1976D2;--blue-lt:#E3F0FB;
+  --teal:#00897B;--teal-lt:#E0F2F0;
+  --r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.07);--sh2:0 4px 16px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--g1);color:var(--black);font-size:14px;line-height:1.5;min-height:100vh}
+.hdr{background:var(--white);border-bottom:1px solid var(--g2);position:sticky;top:0;z-index:100;height:60px;display:flex;align-items:center;padding:0 28px;gap:14px;box-shadow:var(--sh)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-div{width:1px;height:24px;background:var(--g2)}
+.logo-txt{font-size:13px;font-weight:600;color:var(--g5)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.today-chip{font-size:12px;color:var(--g4);background:var(--g1);border:1px solid var(--g2);border-radius:20px;padding:4px 12px}
+.month-chip{font-size:12px;font-weight:600;color:var(--nu);background:var(--nu-lt);border-radius:20px;padding:4px 14px}
+.tabs{background:var(--white);border-bottom:1px solid var(--g2);display:flex;padding:0 28px}
+.tab{padding:14px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--g4);border-bottom:2px solid transparent;font-family:'Inter',sans-serif;transition:all .15s;margin-bottom:-1px}
+.tab:hover{color:var(--black)}
+.tab.on{color:var(--nu);border-bottom-color:var(--nu)}
+.pg{display:none;padding:24px 28px;max-width:1440px;margin:0 auto}
+.pg.on{display:block}
+.card{background:var(--white);border:1px solid var(--g2);border-radius:var(--r);padding:18px 22px;margin-bottom:14px;box-shadow:var(--sh)}
+.ctit{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--g4);margin-bottom:12px}
+.fld label{display:block;font-size:10px;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.fld select,.fld input{width:100%;background:var(--white);border:1.5px solid var(--g2);border-radius:var(--rs);padding:9px 12px;color:var(--black);font-size:13px;font-weight:500;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;-webkit-appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+.fld select:focus,.fld input:focus{border-color:var(--nu)}
+.co-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.co-card{border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh)}
+.co-card.g{background:linear-gradient(135deg,#F0FAF4,var(--green-lt));border:1.5px solid #82D9A0}
+.co-card.p{background:linear-gradient(135deg,var(--nu-lt),#EDD6FA);border:1.5px solid var(--nu-md)}
+.co-ico{font-size:26px;flex-shrink:0}
+.co-inf{flex:1}
+.co-typ{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.co-card.g .co-typ{color:#1A7A3D}.co-card.p .co-typ{color:var(--nu)}
+.co-dt{font-size:22px;font-weight:700;letter-spacing:-.5px;margin-bottom:2px}
+.co-card.g .co-dt{color:var(--green)}.co-card.p .co-dt{color:var(--nu)}
+.co-ds{font-size:12px;font-weight:500}
+.dOk{color:var(--green)}.dWarn{color:var(--yellow)}.dDanger{color:var(--red)}
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--white);border:1px solid var(--g2);border-radius:var(--r);padding:14px;text-align:center;box-shadow:var(--sh)}
+.kn{font-size:30px;font-weight:700;letter-spacing:-1px}
+.kl{font-size:11px;color:var(--g4);margin-top:3px;font-weight:500}
+.kpi.pe .kn{color:var(--yellow)}.kpi.pr .kn{color:var(--blue)}
+.kpi.do .kn{color:var(--green)}.kpi.la .kn{color:var(--red)}.kpi.pc .kn{color:var(--nu)}
+.pb-w{background:var(--white);border:1px solid var(--g2);border-radius:var(--r);padding:14px 18px;margin-bottom:14px;box-shadow:var(--sh)}
+.pb-lb{display:flex;justify-content:space-between;font-size:12px;color:var(--g4);margin-bottom:8px}
+.pb-lb span:last-child{font-size:14px;font-weight:700;color:var(--nu)}
+.pb-tr{height:8px;background:var(--g2);border-radius:4px;overflow:hidden}
+.pb-fl{height:100%;background:linear-gradient(90deg,var(--nu),var(--nu-md));border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.al{padding:10px 14px;border-radius:var(--rs);font-size:13px;font-weight:500;margin-bottom:6px;border:1px solid;display:flex;align-items:flex-start;gap:8px}
+.al.ok{background:var(--green-lt);border-color:#82D9A0;color:#1A7A3D}
+.al.warn{background:var(--yellow-lt);border-color:#FCD34D;color:#92580A}
+.al.danger{background:var(--red-lt);border-color:#FDCDD0;color:#B71C1C}
+.al.info{background:var(--nu-lt);border-color:var(--nu-md);color:var(--nu)}
+.ctbl{width:100%;border-collapse:collapse}
+.ctbl th{text-align:left;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g4);border-bottom:1.5px solid var(--g2)}
+.ctbl td{padding:9px 10px;border-bottom:1px solid var(--g2);font-size:13px}
+.ctbl tr:last-child td{border-bottom:none}
+.ctbl tr:hover td{background:var(--g1)}
+.pill{display:inline-flex;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid;white-space:nowrap}
+.mb-tr{height:5px;background:var(--g2);border-radius:3px;width:64px;display:inline-block;vertical-align:middle;margin-left:6px;overflow:hidden}
+.mb-fl{height:100%;background:var(--nu);border-radius:3px}
+
+/* CHECKLIST */
+.tbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.srch{flex:1;min-width:200px;background:var(--white);border:1.5px solid var(--g2);border-radius:var(--rs);padding:8px 12px;color:var(--black);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s}
+.srch:focus{border-color:var(--nu)}
+.fbtn{background:var(--white);border:1.5px solid var(--g2);border-radius:var(--rs);padding:7px 12px;color:var(--g5);font-size:12px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s;white-space:nowrap}
+.fbtn:hover{border-color:var(--nu-md);color:var(--nu)}
+.fbtn.on{background:var(--nu-lt);border-color:var(--nu);color:var(--nu)}
+.fbtn.red:hover{border-color:var(--red);color:var(--red);background:var(--red-lt)}
+
+/* TASK GRID: #|desc|resp-sel|resp-name|status|doblecheck|dc-name|prazo|sit|link */
+.col-h{display:grid;grid-template-columns:32px 1fr 170px 120px 100px 110px 140px 80px 80px 70px 90px;gap:6px;padding:7px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g4);border-bottom:1.5px solid var(--g2);margin-bottom:6px}
+.sec-h{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:var(--rs);cursor:pointer;user-select:none;margin-bottom:2px;background:var(--white);border:1px solid var(--g2);box-shadow:var(--sh);transition:box-shadow .15s}
+.sec-h:hover{box-shadow:var(--sh2)}
+.sec-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sec-lbl{font-size:13px;font-weight:700;flex:1;color:var(--black)}
+.sec-pil{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-right:4px;border:1px solid}
+.sec-cnt{font-size:11px;color:var(--g4);font-weight:500}
+.sec-cv{font-size:10px;color:var(--g3);transition:transform .2s;margin-left:4px}
+.sec-bd{margin-bottom:10px;border-left:3px solid var(--nu-lt);margin-left:8px;padding-left:4px}
+.tr{display:grid;grid-template-columns:32px 1fr 170px 120px 100px 110px 140px 80px 80px 70px 90px;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--rs);border:1px solid transparent;transition:background .1s,border-color .1s}
+.tr:hover{background:var(--g1);border-color:var(--g2)}
+.tr.done{opacity:.5}
+.tr.done .tdsc{text-decoration:line-through;color:var(--g4)}
+.tnum{width:26px;height:26px;border-radius:50%;background:var(--g1);border:1px solid var(--g2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--g4);flex-shrink:0}
+.tdsc{font-size:12px;color:var(--black);line-height:1.4}
+.ss{background:var(--white);border:1.5px solid var(--g2);border-radius:var(--rs);padding:5px 24px 5px 7px;color:var(--black);font-size:11px;font-weight:500;cursor:pointer;outline:none;width:100%;font-family:'Inter',sans-serif;transition:all .12s;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}
+.ss.sp{border-color:var(--yellow);color:#92580A;background-color:var(--yellow-lt)}
+.ss.sr{border-color:var(--blue);color:var(--blue);background-color:var(--blue-lt)}
+.ss.sd{border-color:var(--green);color:#1A7A3D;background-color:var(--green-lt)}
+.ss.sl{border-color:var(--red);color:var(--red);background-color:var(--red-lt)}
+.ss.su{border-color:var(--g3);color:var(--g4);background-color:var(--g1)}
+.ti{width:100%;background:var(--white);border:1.5px solid var(--g2);border-radius:var(--rs);padding:5px 7px;color:var(--black);font-size:11px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s}
+.ti:focus{border-color:var(--nu)}
+.ti.dc-inp:focus{border-color:var(--teal)}
+.pdt{font-size:11px;font-weight:500;color:var(--g4);text-align:center}
+.pbdg{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;text-align:center;border:1px solid;display:inline-block}
+.pbdg.ok{background:var(--green-lt);color:#1A7A3D;border-color:#82D9A0}
+.pbdg.warn{background:var(--yellow-lt);color:#92580A;border-color:#FCD34D}
+.pbdg.danger{background:var(--red-lt);color:var(--red);border-color:#FDCDD0}
+.pbdg.nd{background:var(--g1);color:var(--g4);border-color:var(--g2)}
+/* doblecheck col */
+.dc-wrap{display:flex;flex-direction:column;gap:3px;align-items:center}
+.dc-chk{width:18px;height:18px;accent-color:var(--teal);cursor:pointer}
+/* link col */
+.link-wrap{display:flex;align-items:center;gap:4px}
+.link-inp{flex:1;font-size:10px;padding:4px 6px}
+.link-go{width:24px;height:24px;border-radius:6px;border:1px solid var(--g2);background:var(--g1);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:var(--nu);text-decoration:none;flex-shrink:0;transition:all .12s}
+.link-go:hover{background:var(--nu-lt);border-color:var(--nu)}
+.tot{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px 14px;background:var(--white);border:1px solid var(--g2);border-radius:var(--r);margin-top:10px;box-shadow:var(--sh)}
+.tc{text-align:center}.tn{font-size:20px;font-weight:700}.tl{font-size:10px;color:var(--g4);margin-top:3px;font-weight:500}
+.cal-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cal-m{background:var(--white);border:1px solid var(--g2);border-radius:var(--r);padding:16px;box-shadow:var(--sh);transition:box-shadow .15s}
+.cal-m:hover{box-shadow:var(--sh2)}
+.cal-m.cur{border-color:var(--nu);border-width:2px}
+.cal-mn{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;color:var(--black)}
+.cal-cb{font-size:10px;font-weight:700;background:var(--nu-lt);color:var(--nu);border:1px solid var(--nu-md);border-radius:20px;padding:2px 10px}
+.cal-dr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--rs);margin-bottom:5px}
+.cal-dr.g{background:var(--green-lt);border:1px solid #82D9A0}
+.cal-dr.p{background:var(--nu-lt);border:1px solid var(--nu-md)}
+.cal-di{flex:1}
+.cal-dt{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.cal-dr.g .cal-dt{color:#1A7A3D}.cal-dr.p .cal-dt{color:var(--nu)}
+.cal-dv{font-size:14px;font-weight:700}
+.cal-dr.g .cal-dv{color:var(--green)}.cal-dr.p .cal-dv{color:var(--nu)}
+.cal-hl{padding-top:8px;margin-top:8px;border-top:1px solid var(--g2)}
+.cal-hi{font-size:11px;color:var(--g4);padding:2px 0;display:flex;gap:5px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--nu);color:var(--white);border-radius:var(--r);padding:11px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(130,10,209,.3);opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none;z-index:999}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.green{background:var(--green)}.toast.red{background:var(--red)}
+@media(max-width:1100px){
+  .col-h,.tr{grid-template-columns:32px 1fr 120px 110px 80px 80px}
+  .tr>*:nth-child(n+7){display:none}
+  .col-h>*:nth-child(n+7){display:none}
+}
+@media(max-width:700px){.pg{padding:12px 14px}.kpi-row{grid-template-columns:repeat(3,1fr)}.co-row,.cal-g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">
+    <!-- LOGO PES texto simples -->
+    <svg width="52" height="52" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="25" fill="white" stroke="#E8E8E8" stroke-width="1"/>
+      <text x="26" y="32" text-anchor="middle" font-family="Inter,Arial,sans-serif"
+            font-size="16" font-weight="700" fill="#820AD1" letter-spacing="2">PES</text>
+    </svg>
+    <div class="logo-div"></div>
+    <div class="logo-txt">Fechamento de Benefícios</div>
+  </div>
+  <div class="hdr-r">
+    <div class="today-chip" id="todayChip"></div>
+    <div class="month-chip" id="monthChip">Selecione o mês</div>
+    <div id="userChip" style="font-size:12px;font-weight:600;color:var(--nu);background:var(--nu-lt);border-radius:20px;padding:4px 12px;cursor:default"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" onclick="goTab('r',this)">Resumo</button>
+  <button class="tab" onclick="goTab('c',this)">Checklist</button>
+  <button class="tab" onclick="goTab('k',this)">Calendar</button>
+  <button class="tab" onclick="goTab('h',this)">📂 Histórico</button>
+</nav>
+
+<!-- ═══ AUTH OVERLAY ═══ -->
+<div id="appContent">
+<div class="pg on" id="pg-r">
+  <!-- Configuração -->
+  <div class="card">
+    <div class="ctit">Configuração do mês</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div class="fld"><label>Mês de referência</label>
+        <select id="selM" onchange="upAll()"><option value="">— Selecione —</option></select>
+      </div>
+      <div class="fld"><label>📊 Planilha — Analisar Variações</label>
+        <div style="display:flex;align-items:center;gap:6px">
+          <input type="url" id="linkVariacoes" placeholder="https://..." oninput="saveState()"
+            style="flex:1;background:var(--white);border:1.5px solid var(--g2);border-radius:var(--rs);padding:9px 12px;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s"
+            onfocus="this.style.borderColor='#820AD1'" onblur="this.style.borderColor=''">
+          <a id="btnVariacoes" href="#" target="_blank" onclick="openVariacoes(event)"
+            style="display:flex;align-items:center;gap:4px;padding:9px 14px;border-radius:var(--rs);background:var(--nu);color:white;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0"
+            onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">📊 Abrir</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="co-row">
+    <div class="co-card g">
+      <div class="co-ico">🟢</div>
+      <div class="co-inf">
+        <div class="co-typ">Prazo Benefícios — Benefit Cut-off</div>
+        <div class="co-dt" id="rBD">—</div>
+        <div class="co-ds" id="rBDs">Selecione o mês</div>
+      </div>
+    </div>
+    <div class="co-card p">
+      <div class="co-ico">🟣</div>
+      <div class="co-inf">
+        <div class="co-typ">Prazo Folha — Payroll Cut-off</div>
+        <div class="co-dt" id="rPD">—</div>
+        <div class="co-ds" id="rPDs">Selecione o mês</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi pe"><div class="kn" id="kPe">0</div><div class="kl">⏳ Pendentes</div></div>
+    <div class="kpi pr"><div class="kn" id="kPr">0</div><div class="kl">🔄 Andamento</div></div>
+    <div class="kpi do"><div class="kn" id="kDo">0</div><div class="kl">✅ Concluídas</div></div>
+    <div class="kpi la"><div class="kn" id="kLa">0</div><div class="kl">🚨 Atrasadas</div></div>
+    <div class="kpi pc"><div class="kn" id="kPc">0%</div><div class="kl">Concluído</div></div>
+    <div class="kpi" style="border-color:rgba(0,137,123,.3);background:var(--teal-lt)">
+      <div class="kn" id="kHoras" style="color:var(--teal);font-size:22px">0h</div>
+      <div class="kl">⏱ Total investido</div>
+    </div>
+  </div>
+
+  <!-- Painel de horas por processo -->
+  <div class="card" id="horasCard" style="display:none">
+    <div class="ctit">⏱ Tempo investido por processo</div>
+    <div id="horasBody" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px"></div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--g2);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-size:12px;color:var(--g4);font-weight:500">Total geral</span>
+      <span id="horasTotal" style="font-size:18px;font-weight:700;color:var(--teal)">0h</span>
+    </div>
+  </div>
+
+  <div class="pb-w">
+    <div class="pb-lb"><span>Progresso do fechamento</span><span id="pbP">0%</span></div>
+    <div class="pb-tr"><div class="pb-fl" id="pbF" style="width:0%"></div></div>
+  </div>
+
+  <!-- Fechar mês -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+    <button onclick="closeMonth()" style="display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--rs);border:none;background:var(--nu);color:white;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+      📦 Fechar mês e salvar no histórico
+    </button>
+    <div id="saveChip" style="font-size:11px;color:var(--g4);display:flex;align-items:center;gap:5px"></div>
+  </div>
+
+  <!-- ── SUGESTÕES DE PRATICIDADE ── -->
+  <div class="card" id="tipsCard">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="ctit" style="margin-bottom:0">💡 Sugestões de preenchimento</div>
+      <button onclick="document.getElementById('tipsCard').style.display='none';localStorage.setItem('pes_tips_hidden','1')"
+        style="font-size:11px;color:var(--g4);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif">Ocultar</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
+
+      <div style="background:var(--nu-lt);border:1px solid var(--nu-md);border-radius:var(--rs);padding:12px 14px">
+        <div style="font-size:12px;font-weight:700;color:var(--nu);margin-bottom:5px">⌨️ Atalhos rápidos</div>
+        <div style="font-size:11px;color:var(--g5);line-height:1.8">
+          <b>Tab</b> — avança entre campos<br>
+          <b>Enter</b> — confirma seleção<br>
+          <b>Ctrl+F</b> — busca no checklist<br>
+          <b>Scroll</b> — navega as seções
+        </div>
+      </div>
+
+      <div style="background:#EAF3DE;border:1px solid #97C459;border-radius:var(--rs);padding:12px 14px">
+        <div style="font-size:12px;font-weight:700;color:#27500A;margin-bottom:5px">🗓 Fluxo mensal ideal</div>
+        <div style="font-size:11px;color:var(--g5);line-height:1.8">
+          1. Selecione o mês no Resumo<br>
+          2. Preencha o Responsável<br>
+          3. Execute o Checklist em ordem<br>
+          4. Registre o tempo por etapa<br>
+          5. Clique em "Fechar mês" ao fim
+        </div>
+      </div>
+
+      <div style="background:#FEF3C7;border:1px solid #FCD34D;border-radius:var(--rs);padding:12px 14px">
+        <div style="font-size:12px;font-weight:700;color:#7A4F05;margin-bottom:5px">⏱ Registro de tempo</div>
+        <div style="font-size:11px;color:var(--g5);line-height:1.8">
+          Use <b>0.5</b> = 30 min<br>
+          Use <b>1</b> = 1 hora<br>
+          Use <b>1.5</b> = 1h 30min<br>
+          O Resumo totaliza automaticamente
+        </div>
+      </div>
+
+      <div style="background:#E3F0FB;border:1px solid #85B7EB;border-radius:var(--rs);padding:12px 14px">
+        <div style="font-size:12px;font-weight:700;color:#0D3F78;margin-bottom:5px">🔗 Links úteis</div>
+        <div style="font-size:11px;color:var(--g5);line-height:1.8">
+          Cole links em cada etapa do checklist<br>
+          Cole o link da planilha "Analisar Variações" no campo do Resumo<br>
+          Links ficam salvos automaticamente
+        </div>
+      </div>
+
+      <div style="background:#FBEAF0;border:1px solid #ED93B1;border-radius:var(--rs);padding:12px 14px">
+        <div style="font-size:12px;font-weight:700;color:#7B2040;margin-bottom:5px">✔ Doblecheck eficiente</div>
+        <div style="font-size:11px;color:var(--g5);line-height:1.8">
+          Marque ✅ Concluído + Doblecheck<br>
+          juntos ao finalizar cada etapa<br>
+          Use "Nome Doblecheck" para rastrear<br>
+          quem validou cada item
+        </div>
+      </div>
+
+      <div style="background:#E1F5EE;border:1px solid #5DCAA5;border-radius:var(--rs);padding:12px 14px">
+        <div style="font-size:12px;font-weight:700;color:#0D5C42;margin-bottom:5px">📂 Histórico & análise</div>
+        <div style="font-size:11px;color:var(--g5);line-height:1.8">
+          Use a aba Histórico para comparar<br>
+          tempo investido mês a mês<br>
+          Identifique processos mais lentos<br>
+          e otimize com o time
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctit">Alertas automáticos</div>
+    <div id="alBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="ctit">Status por processo</div>
+    <table class="ctbl">
+      <thead><tr><th>Processo</th><th>Total</th><th>Pendente</th><th>Andamento</th><th>Concluído</th><th>Atrasado</th><th>Progresso</th></tr></thead>
+      <tbody id="catBody"></tbody>
+    </table>
+  </div>
+</div><!-- /pg-r -->
+
+<!-- ═══ CHECKLIST ═══ -->
+<div class="pg" id="pg-c">
+  <div class="tbar">
+    <input class="srch" type="text" placeholder="Buscar etapa ou processo..." oninput="filtTasks()">
+    <button class="fbtn on" onclick="setFil('all',this)">Todas</button>
+    <button class="fbtn" onclick="setFil('pending',this)">⏳ Pendentes</button>
+    <button class="fbtn" onclick="setFil('progress',this)">🔄 Andamento</button>
+    <button class="fbtn" onclick="setFil('done',this)">✅ Concluídas</button>
+    <button class="fbtn" onclick="setFil('late',this)">🚨 Atrasadas</button>
+    <button class="fbtn red" style="margin-left:auto" onclick="resetAll()">↩ Resetar</button>
+  </div>
+  <div class="col-h">
+    <div>#</div>
+    <div>Etapa / Sub processo</div>
+    <div>Status</div>
+    <div>Responsável</div>
+    <div>Doblecheck</div>
+    <div>Nome Doblecheck</div>
+    <div>Áreas Owners</div>
+    <div>Prazo</div>
+    <div>Situação</div>
+    <div>⏱ Tempo</div>
+    <div>Link</div>
+  </div>
+  <div id="chkBox"></div>
+  <div class="tot">
+    <div class="tc"><div class="tn" id="tPe" style="color:var(--yellow)">0</div><div class="tl">⏳ Pendentes</div></div>
+    <div class="tc"><div class="tn" id="tPr" style="color:var(--blue)">0</div><div class="tl">🔄 Andamento</div></div>
+    <div class="tc"><div class="tn" id="tDo" style="color:var(--green)">0</div><div class="tl">✅ Concluídas</div></div>
+    <div class="tc"><div class="tn" id="tLa" style="color:var(--red)">0</div><div class="tl">🚨 Atrasadas</div></div>
+    <div class="tc"><div class="tn" id="tPc" style="color:var(--nu)">0%</div><div class="tl">Concluído</div></div>
+  </div>
+</div>
+
+<!-- ═══ CALENDAR ═══ -->
+<div class="pg" id="pg-k">
+  <div class="cal-g" id="calG"></div>
+</div>
+
+<!-- ═══ HISTÓRICO ═══ -->
+<div class="pg" id="pg-h">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+    <div>
+      <div style="font-size:16px;font-weight:700;color:var(--black)">Histórico de Fechamentos</div>
+      <div style="font-size:12px;color:var(--g4);margin-top:2px">Registros mensais salvos automaticamente no navegador</div>
+    </div>
+    <button onclick="clearHistory()" style="padding:8px 16px;border-radius:var(--rs);border:1.5px solid var(--red);background:var(--red-lt);color:var(--red);font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">🗑 Limpar histórico</button>
+  </div>
+  <div id="histContainer"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CAL=[
+  {n:1,m:"Janeiro / 2026",b:"13/01/2026",p:"15/01/2026",h:["01/01 – Ano Novo","25/01 – Aniversário SP"]},
+  {n:2,m:"Fevereiro / 2026",b:"11/02/2026",p:"11/02/2026",h:["16/02 – Carnaval (segunda)","17/02 – Carnaval (terça)"]},
+  {n:3,m:"Março / 2026",b:"13/03/2026",p:"17/03/2026",h:[]},
+  {n:4,m:"Abril / 2026",b:"10/04/2026",p:"14/04/2026",h:["02/04 – Quinta-Feira Santa","03/04 – Sexta-Feira Santa","21/04 – Tiradentes"]},
+  {n:5,m:"Maio / 2026",b:"15/05/2026",p:"15/05/2026",h:["01/05 – Dia do Trabalho"]},
+  {n:6,m:"Junho / 2026",b:"12/06/2026",p:"16/06/2026",h:["04/06 – Corpus Christi (SP)"]},
+  {n:7,m:"Julho / 2026",b:"13/07/2026",p:"15/07/2026",h:["09/07 – Revolução Constitucionalista (SP)"]},
+  {n:8,m:"Agosto / 2026",b:"13/08/2026",p:"17/08/2026",h:[]},
+  {n:9,m:"Setembro / 2026",b:"16/09/2026",p:"16/09/2026",h:["07/09 – Independência do Brasil"]},
+  {n:10,m:"Outubro / 2026",b:"15/10/2026",p:"15/10/2026",h:["12/10 – Nossa Sra. Aparecida"]},
+  {n:11,m:"Novembro / 2026",b:"13/11/2026",p:"13/11/2026",h:["02/11 – Finados","15/11 – Proclamação da República","20/11 – Consciência Negra"]},
+  {n:12,m:"Dezembro / 2026",b:"03/12/2026",p:"07/12/2026",h:["25/12 – Natal"]},
+];
+
+// Owners para "Todos os Benefícios"
+const TODOS_OWNERS=["Payroll","Benefits","Consultoria","PES-BEN Ops"];
+
+const SECS=[
+  {id:"s1",proc:"Todos os Benefícios",pt:"b",color:"#888780",bg:"#F5F5F5",tc:"#333",bc:"#CCC",resp:"Analista PES",
+   e:["Validar aplicação de atualizações CCT","Validar Reajustes de Descontos","Validar Implantações de novos Fornecedores","Acompanhar Campanhas de Renovações contratuais"],
+   hasOwners:true},
+  {id:"s2",proc:"Creche e Babá",pt:"b",color:"#D4537E",bg:"#FBEAF0",tc:"#7B2040",bc:"#ED93B1",resp:"Analista PES",
+   e:["Validar data corte de Inscrições Mensais","Validar Lançamentos Fopag","Validar reembolso para Desligados","Analisar Variações","Aprovar Lançamentos Fopag","Acompanhar Calculo da Fopag",{d:"Realizar Conferência Geral",pt:"p",wu:true}]},
+  {id:"s3",proc:"Figuras Parentais",pt:"b",color:"#820AD1",bg:"#F2E6FA",tc:"#5A0A9E",bc:"#C06BE0",resp:"Analista PES",
+   e:["Validar data corte de Inscrições Mensais","Validar novas Inscrições","Analisar e Lançar valores retroativos","Analisar e Lançar valores Fixos - Validar a base vigente para não sobrepor a verba Fixa","Validar Lançamentos Fopag","Analisar Variações","Aprovar Lançamentos Fopag","Acompanhar Calculo da Fopag",{d:"Realizar Conferência Geral",pt:"p",wu:true}]},
+  {id:"s4",proc:"Nulanguage",pt:"b",color:"#1D9E75",bg:"#E1F5EE",tc:"#0D5C42",bc:"#5DCAA5",resp:"Analista PES",
+   e:["Validar data corte de Inscrições Mensais","Analisar Variações (Desligados e Cancelamentos)","Analisar Variações","Aprovar Lançamentos Fopag","Acompanhar Calculo da Fopag",{d:"Realizar Conferência Geral",pt:"p",wu:true}]},
+  {id:"s5",proc:"Coparticipação",pt:"b",color:"#D85A30",bg:"#FAECE7",tc:"#7A3018",bc:"#F0997B",resp:"Analista PES",
+   e:["Baixar Arquivo de conferência no Kiteworks da MMB","Validar Copay","Enviar BOT","Lançamento de Copay",{d:"Realizar Conferência Geral",pt:"p",wu:true}]},
+  {id:"s6",proc:"VT",pt:"b",color:"#1976D2",bg:"#E3F0FB",tc:"#0D3F78",bc:"#85B7EB",resp:"Analista PES",
+   e:["Compra mensal","Analisar Variações","Compra de Nuvinhos","Acompanhamento de Devoluções - Analisar Variações","Lançamentos Fopag"]},
+  {id:"s7",proc:"VA e VR",pt:"b",color:"#1DB954",bg:"#E8F8EE",tc:"#0D5C2A",bc:"#82D9A0",resp:"Analista PES",
+   e:["Analise e Pedido de Saldo","Compra mensal","Analisar Variações","Compra de Nuvinhos","Compra de HE"]},
+  {id:"s8",proc:"Ticket no Jira",pt:"p",color:"#F59E0B",bg:"#FEF3C7",tc:"#7A4F05",bc:"#FCD34D",resp:"Analista Consultoria MMB",
+   e:["Lançamento de Copay","Lançamentos de Benefícios Fopag","Lançamentos de Benefícios Fopag - Rescisão complementar","Acompanhar Aprovações"]},
+  {id:"s9",proc:"Atualizar no Canal de Payroll",pt:"p",color:"#820AD1",bg:"#F2E6FA",tc:"#5A0A9E",bc:"#C06BE0",resp:"Analista Consultoria MMB",
+   e:["Postar Tickets dos Lançamentos","Postar planilha de conferência Fopag"]},
+  {id:"s10",proc:"Conferência de Benefícios Folha",pt:"p",color:"#1D9E75",bg:"#E1F5EE",tc:"#0D5C42",bc:"#5DCAA5",resp:"Analista Consultoria MMB",
+   e:["Gerar relatório de verbas no ADP","Validar Folha <> Benefícios"]},
+];
+
+let TASKS=[];let tid=1;
+SECS.forEach(s=>s.e.forEach((e,i)=>{
+  const isObj=typeof e==="object";
+  TASKS.push({
+    id:tid++,sid:s.id,proc:s.proc,
+    desc:isObj?e.d:e,
+    pt:isObj?(e.pt||s.pt):s.pt,
+    wu:isObj?!!e.wu:false,  // wu = workdays until deadline
+    resp:s.resp,hasOwners:!!s.hasOwners
+  });
+}));
+
+// ── Feriados SP 2026 para cálculo de dias úteis ───
+const HOLIDAYS_2026=[
+  "01/01/2026","25/01/2026","16/02/2026","17/02/2026",
+  "02/04/2026","03/04/2026","21/04/2026","01/05/2026",
+  "04/06/2026","09/07/2026","07/09/2026","12/10/2026",
+  "02/11/2026","15/11/2026","20/11/2026","25/12/2026"
+].map(s=>{const[d,m,y]=s.split("/");return new Date(+y,+m-1,+d).getTime();});
+
+function isHoliday(date){
+  const d=new Date(date);d.setHours(0,0,0,0);
+  return HOLIDAYS_2026.includes(d.getTime());
+}
+function isWorkday(date){
+  const d=new Date(date);d.setHours(0,0,0,0);
+  const dow=d.getDay();
+  return dow!==0&&dow!==6&&!isHoliday(d);
+}
+// Dias úteis entre hoje e a data alvo (negativo se já passou)
+function workdaysLeft(dateStr){
+  const target=pd(dateStr);if(!target)return null;
+  const today=new Date();today.setHours(0,0,0,0);
+  target.setHours(0,0,0,0);
+  if(today.getTime()===target.getTime())return 0;
+  let count=0;
+  const sign=target>today?1:-1;
+  const cur=new Date(today);
+  while(cur.getTime()!==target.getTime()){
+    cur.setDate(cur.getDate()+sign);
+    if(isWorkday(cur))count+=sign;
+  }
+  return count;
+}
+
+// Task extra state: {st, respName, dcChecked, dcName, link, owner}
+let TS={},fil="all",COL={};
+
+const ST={
+  pending:  {lbl:"⏳ Pendente",   cls:"sp"},
+  progress: {lbl:"🔄 Andamento",  cls:"sr"},
+  done:     {lbl:"✅ Concluído",  cls:"sd"},
+  late:     {lbl:"🚨 Atrasado",   cls:"sl"},
+  paused:   {lbl:"⛔ Não se aplica", cls:"su"},
+};
+
+// Responsável options with @email
+// Responsáveis PES (emails) + MMB
+const RESP_PES=[
+  "caroline.assimakopoulos@nubank.com.br",
+  "adriana.santos@nubank.com.br",
+  "bruno.euzebio@nubank.com.br",
+  "carlos.filho@nubank.com.br",
+  "nalbert.chaves@nubank.com.br",
+  "bruna.muniz@nubank.com.br",
+  "yann.schell@nubank.com.br",
+  "talita.lana@nubank.com.br",
+  "artur.augelli@nubank.com.br",
+];
+const RESP_MMB=["Analista Consultoria MMB · @mmb.consultoria"];
+const RESP_OPTS=[...RESP_PES,...RESP_MMB];
+
+function pd(s){if(!s)return null;const[d,m,y]=s.split("/");return new Date(+y,+m-1,+d);}
+function dl(s){const d=pd(s);if(!d)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/86400000);}
+function gts(id){return TS[id]||{st:"pending",resp:"",dcChecked:false,dcName:"",link:"",owner:""};}
+function gm(){return CAL.find(c=>c.m===document.getElementById("selM").value)||null;}
+
+
+
+function init(){
+  const now=new Date();
+  document.getElementById("todayChip").textContent=now.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+  const sel=document.getElementById("selM");
+  CAL.forEach(c=>{const o=document.createElement("option");o.value=c.m;o.textContent=c.m;sel.appendChild(o);});
+  const cur=CAL.find(c=>c.n===now.getMonth()+1);
+  if(cur)sel.value=cur.m;
+  // Ocultar painel de sugestões se usuário já fechou
+  try{if(localStorage.getItem('pes_tips_hidden')==='1'){const t=document.getElementById('tipsCard');if(t)t.style.display='none';}}catch(e){}
+  loadState();
+  renderChk();renderCal();renderHistory();upAll();
+}
+
+function goTab(id,btn){
+  document.querySelectorAll(".pg").forEach(p=>p.classList.remove("on"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));
+  document.getElementById("pg-"+id).classList.add("on");btn.classList.add("on");
+}
+
+function upAll(){
+  const m=gm();
+  document.getElementById("monthChip").textContent=m?m.m:"Selecione o mês";
+  upCO(m);upKPI();upAlerts(m);upCat();upChkUI();
+  saveState();
+}
+
+function upCO(m){
+  const bd=document.getElementById("rBD"),bds=document.getElementById("rBDs");
+  const pd2=document.getElementById("rPD"),pds=document.getElementById("rPDs");
+  if(!m){
+    bd.textContent="—";bds.textContent="Selecione o mês";bds.className="co-ds";
+    pd2.textContent="—";pds.textContent="Selecione o mês";pds.className="co-ds";return;
+  }
+  bd.textContent=m.b;pd2.textContent=m.p;
+  function rd(el,ds){
+    const d=dl(ds);if(d===null)return;
+    if(d<0){el.textContent=`Vencido há ${Math.abs(d)} dia(s)`;el.className="co-ds dDanger";}
+    else if(d===0){el.textContent="Vence hoje!";el.className="co-ds dDanger";}
+    else if(d<=3){el.textContent=`${d} dia(s) restantes`;el.className="co-ds dWarn";}
+    else{el.textContent=`${d} dias restantes`;el.className="co-ds dOk";}
+  }
+  rd(bds,m.b);rd(pds,m.p);
+}
+
+function gSt(){
+  let pe=0,pr=0,do_=0,la=0,na=0;
+  TASKS.forEach(t=>{const s=gts(t.id).st;
+    if(s==="pending")pe++;
+    else if(s==="progress")pr++;
+    else if(s==="done")do_++;
+    else if(s==="late")la++;
+    else if(s==="paused")na++; // Não se aplica — não computa como atrasado
+  });
+  const active=TASKS.length-na; // total excluindo N/A
+  return{pe,pr,do_,la,na,tot:TASKS.length,active};
+}
+
+function upKPI(){
+  const s=gSt();
+  document.getElementById("kPe").textContent=s.pe;
+  document.getElementById("kPr").textContent=s.pr;
+  document.getElementById("kDo").textContent=s.do_;
+  document.getElementById("kLa").textContent=s.la;
+  const pct=s.active>0?Math.round((s.do_/s.active)*100):0;
+  document.getElementById("kPc").textContent=pct+"%";
+  document.getElementById("pbP").textContent=pct+"%";
+  document.getElementById("pbF").style.width=pct+"%";
+  document.getElementById("tPe").textContent=s.pe;
+  document.getElementById("tPr").textContent=s.pr;
+  document.getElementById("tDo").textContent=s.do_;
+  document.getElementById("tLa").textContent=s.la;
+  document.getElementById("tPc").textContent=pct+"%";
+  upResumoHoras();
+}
+
+function fmtH(h){
+  if(!h||h===0)return"0h";
+  const hrs=Math.floor(h);
+  const min=Math.round((h-hrs)*60);
+  return min>0?`${hrs}h ${min}min`:`${hrs}h`;
+}
+
+function upResumoHoras(){
+  // Total geral
+  const total=TASKS.reduce((acc,t)=>acc+(parseFloat((TS[t.id]||{}).tempo)||0),0);
+  const kh=document.getElementById("kHoras");
+  if(kh)kh.textContent=fmtH(total);
+
+  // Por processo
+  const card=document.getElementById("horasCard");
+  const body=document.getElementById("horasBody");
+  const totEl=document.getElementById("horasTotal");
+  if(!card||!body)return;
+  card.style.display=total>0?"block":"none";
+  if(totEl)totEl.textContent=fmtH(total);
+
+  body.innerHTML=SECS.map(sec=>{
+    const tasks=TASKS.filter(t=>t.sid===sec.id);
+    const h=tasks.reduce((acc,t)=>acc+(parseFloat((TS[t.id]||{}).tempo)||0),0);
+    const pct=total>0?Math.round((h/total)*100):0;
+    return`<div style="background:var(--g1);border:1px solid var(--g2);border-radius:var(--rs);padding:10px 12px">
+      <div style="font-size:10px;font-weight:700;color:${sec.color};margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sec.proc}</div>
+      <div style="font-size:18px;font-weight:700;color:var(--teal)">${fmtH(h)}</div>
+      <div style="height:4px;background:var(--g2);border-radius:2px;margin-top:6px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:var(--teal);border-radius:2px;transition:width .4s"></div>
+      </div>
+      <div style="font-size:10px;color:var(--g4);margin-top:3px">${pct}% do total</div>
+    </div>`;
+  }).join("");
+}
+
+function upAlerts(m){
+  const s=gSt(),als=[];
+  if(!m){als.push({t:"info",msg:"Selecione o mês de referência para ativar os alertas."});}
+  else{
+    const bd=dl(m.b),pd=dl(m.p);
+    if(bd<0)als.push({t:"danger",msg:`Prazo benefícios vencido há ${Math.abs(bd)} dia(s)! (${m.b})`});
+    else if(bd===0)als.push({t:"danger",msg:`Prazo benefícios vence hoje! (${m.b})`});
+    else if(bd<=3)als.push({t:"warn",msg:`Prazo benefícios em ${bd} dia(s). (${m.b})`});
+    else als.push({t:"ok",msg:`Prazo benefícios: ${bd} dias restantes — ${m.b}`});
+    if(pd<0)als.push({t:"danger",msg:`Prazo folha vencido há ${Math.abs(pd)} dia(s)! (${m.p})`});
+    else if(pd===0)als.push({t:"danger",msg:`Prazo folha vence hoje! (${m.p})`});
+    else if(pd<=3)als.push({t:"warn",msg:`Prazo folha em ${pd} dia(s). (${m.p})`});
+    else als.push({t:"ok",msg:`Prazo folha: ${pd} dias restantes — ${m.p}`});
+    if(m.h.length)als.push({t:"info",msg:`Feriados em ${m.m}: ${m.h.join(" · ")}`});
+  }
+  if(s.la>0)als.push({t:"danger",msg:`${s.la} etapa(s) marcada(s) como atrasada — ação necessária.`});
+  // Alerta de bloqueio: encontra primeira etapa bloqueada (anterior não concluída)
+  const blocked=[];
+  TASKS.forEach((t,idx)=>{
+    if(idx===0)return;
+    const prev=TASKS[idx-1];
+    if(prev.sid!==t.sid)return;
+    const prevSt=gts(prev.id).st;
+    const curSt=gts(t.id).st;
+    if(prevSt!=="done"&&prevSt!=="paused"&&curSt!=="pending"){
+      blocked.push({num:idx+1,desc:t.desc,prevDesc:prev.desc});
+    }
+  });
+  if(blocked.length>0){
+    blocked.slice(0,3).forEach(b=>{
+      als.push({t:"warn",msg:`⚠️ Etapa "${b.desc}" iniciada sem conclusão de "${b.prevDesc}".`});
+    });
+  }
+  if(s.na>0)als.push({t:"info",msg:`${s.na} etapa(s) marcada(s) como "Não se aplica" — não contabilizadas no progresso.`});
+  if(s.do_===s.active&&s.active>0)als.push({t:"ok",msg:`Fechamento concluído! Todas as ${s.active} etapas ativas finalizadas.`});
+  else if(s.pe===s.tot)als.push({t:"warn",msg:"Fechamento não iniciado — nenhuma etapa em andamento."});
+  else als.push({t:"ok",msg:`${s.pr} etapa(s) em andamento · faltam ${s.active-s.do_} para concluir.`});
+  document.getElementById("alBox").innerHTML=als.map(a=>`<div class="al ${a.t}">${a.msg}</div>`).join("");
+}
+
+function upCat(){
+  document.getElementById("catBody").innerHTML=SECS.map(sec=>{
+    const ts=TASKS.filter(t=>t.sid===sec.id);
+    const pe=ts.filter(t=>gts(t.id).st==="pending").length;
+    const pr=ts.filter(t=>gts(t.id).st==="progress").length;
+    const do_=ts.filter(t=>gts(t.id).st==="done").length;
+    const la=ts.filter(t=>gts(t.id).st==="late").length;
+    const pct=Math.round((do_/ts.length)*100);
+    return`<tr>
+      <td><span class="pill" style="background:${sec.bg};color:${sec.tc};border-color:${sec.bc}">${sec.proc}</span></td>
+      <td style="text-align:center;font-weight:700">${ts.length}</td>
+      <td style="text-align:center;color:var(--yellow);font-weight:600">${pe}</td>
+      <td style="text-align:center;color:var(--blue);font-weight:600">${pr}</td>
+      <td style="text-align:center;color:var(--green);font-weight:600">${do_}</td>
+      <td style="text-align:center;color:var(--red);font-weight:600">${la}</td>
+      <td><div style="display:flex;align-items:center;gap:6px">
+        <div class="mb-tr"><div class="mb-fl" style="width:${pct}%"></div></div>
+        <span style="font-size:11px;color:var(--g4);font-weight:600">${pct}%</span>
+      </div></td>
+    </tr>`;
+  }).join("");
+}
+
+function pBdg(st,d,wu){
+  if(st==="done")  return`<span class="pbdg nd">OK</span>`;
+  if(st==="paused")return`<span class="pbdg nd">N/A</span>`;
+  if(d===null)     return`<span class="pbdg nd">—</span>`;
+  const suffix=wu?`<span style="font-size:9px;opacity:.75"> du</span>`:"";
+  if(d<0) return`<span class="pbdg danger">${Math.abs(d)}d atraso${wu?" (du)":""}</span>`;
+  if(d<=3)return`<span class="pbdg warn">${d}d${wu?` <span style='font-size:9px'>du</span>`:""}</span>`;
+  return`<span class="pbdg ok">${d}d${wu?` <span style='font-size:9px'>du</span>`:""}</span>`;
+}
+
+// Retorna dias restantes respeitando flag wu (workdays)
+function daysFor(task,m){
+  if(!m)return null;
+  const dateStr=task.pt==="b"?m.b:m.p;
+  return task.wu?workdaysLeft(dateStr):dl(dateStr);
+}
+
+function ensureTS(id){if(!TS[id])TS[id]={st:"pending",resp:"",dcChecked:false,dcName:"",link:"",owner:"",tempo:0};}
+
+function renderChk(){
+  const box=document.getElementById("chkBox");box.innerHTML="";
+  let gn=1;
+  SECS.forEach(sec=>{
+    const tasks=TASKS.filter(t=>t.sid===sec.id);
+    const isC=!!COL[sec.id];
+    const ptPil=sec.pt==="b"
+      ?`<span class="sec-pil" style="background:var(--green-lt);color:#1A7A3D;border-color:#82D9A0">Prazo Benefícios</span>`
+      :`<span class="sec-pil" style="background:var(--nu-lt);color:var(--nu);border-color:var(--nu-md)">Prazo Folha</span>`;
+
+    // Owners badge for "Todos os Benefícios"
+    const ownersBadge=sec.hasOwners
+      ?`<span class="sec-pil" style="background:#FEF3C7;color:#7A4F05;border-color:#FCD34D">Áreas Owners</span>`:"";
+
+    const hdr=document.createElement("div");
+    hdr.className="sec-h";hdr.id="sh-"+sec.id;
+    hdr.innerHTML=`<span class="sec-dot" style="background:${sec.color}"></span>
+      <span class="sec-lbl">${sec.proc}</span>
+      ${ptPil}${ownersBadge}
+      <span class="sec-cnt">${tasks.length} etapas</span>
+      <span class="sec-cv" id="cv-${sec.id}" style="transform:rotate(${isC?0:90}deg)">▶</span>`;
+    hdr.onclick=()=>togSec(sec.id);
+    box.appendChild(hdr);
+
+    // Owners panel (only s1)
+    const wrap=document.createElement("div");
+    wrap.className="sec-bd";wrap.id="sw-"+sec.id;
+    wrap.style.display=isC?"none":"block";
+
+    tasks.forEach(task=>{
+      const row=document.createElement("div");
+      row.className="tr";row.id="tr-"+task.id;
+      const ts=gts(task.id);
+      if(ts.st==="done")row.classList.add("done");
+      const m=gm();
+      const prazoD=m?(task.pt==="b"?m.b:m.p):null;
+      const dLeft=daysFor(task,m);
+      const si=ST[ts.st]||ST.pending;
+
+      // Col 1: num
+      const c1=document.createElement("div");
+      c1.className="tnum";c1.textContent=gn;
+
+      // Col 2: desc
+      const c2=document.createElement("div");
+      c2.className="tdsc";c2.textContent=task.desc;
+
+      // Col 3: STATUS dropdown — SEMPRE o primeiro select da linha (applyNaBlock depende disso)
+      const c3=document.createElement("div");
+      const sSel=document.createElement("select");
+      sSel.className="ss "+si.cls;
+      Object.entries(ST).forEach(([k,v])=>{const op=document.createElement("option");op.value=k;op.textContent=v.lbl;if(ts.st===k)op.selected=true;sSel.appendChild(op);});
+      sSel.onchange=function(){setSt(task.id,this.value,this);upChkUI();upAlerts(gm());};
+      sSel.onclick=e=>e.stopPropagation();
+      c3.appendChild(sSel);
+
+      // Col 4: RESPONSÁVEL — dropdown com emails PES + MMB, agrupado
+      const c4=document.createElement("div");
+      const rSel=document.createElement("select");
+      rSel.className="ss";
+      const defOpt=document.createElement("option");
+      defOpt.value="";defOpt.textContent="— Selecionar —";
+      rSel.appendChild(defOpt);
+      const grpPES=document.createElement("optgroup");
+      grpPES.label="PES · Nubank";
+      RESP_PES.forEach(e=>{
+        const op=document.createElement("option");
+        op.value=e;op.textContent=e;
+        if((ts.resp||task.resp||"")==e)op.selected=true;
+        grpPES.appendChild(op);
+      });
+      rSel.appendChild(grpPES);
+      const grpMMB=document.createElement("optgroup");
+      grpMMB.label="Consultoria MMB";
+      RESP_MMB.forEach(e=>{
+        const op=document.createElement("option");
+        op.value=e;op.textContent=e;
+        if((ts.resp||task.resp||"")==e)op.selected=true;
+        grpMMB.appendChild(op);
+      });
+      rSel.appendChild(grpMMB);
+      rSel.onchange=function(){
+        ensureTS(task.id);TS[task.id].resp=this.value;
+        this.style.borderColor=this.value?"":"var(--red)";
+        upChkUI();upAlerts(gm());saveState();
+      };
+      rSel.onclick=e=>e.stopPropagation();
+      c4.appendChild(rSel);
+
+      // Col 5: doblecheck checkbox
+      const c5=document.createElement("div");
+      c5.className="dc-wrap";
+      const dcChk=document.createElement("input");
+      dcChk.type="checkbox";dcChk.className="dc-chk";dcChk.checked=!!ts.dcChecked;
+      dcChk.title="Doblecheck";
+      dcChk.onchange=function(){
+        ensureTS(task.id);TS[task.id].dcChecked=this.checked;
+        if(this.checked)showToast("✔ Doblecheck confirmado","green");
+        upChkUI();upAlerts(gm());saveState();
+      };
+      dcChk.onclick=e=>e.stopPropagation();
+      const dcLbl=document.createElement("span");
+      dcLbl.style.cssText="font-size:9px;color:var(--teal);font-weight:600";
+      dcLbl.textContent=ts.dcChecked?"✔ OK":"";
+      dcChk.addEventListener("change",()=>{dcLbl.textContent=dcChk.checked?"✔ OK":"";});
+      c5.appendChild(dcChk);c5.appendChild(dcLbl);
+
+      // Col 6: nome doblecheck (input livre)
+      const c6=document.createElement("div");
+      const dcInp=document.createElement("input");
+      dcInp.className="ti dc-inp";dcInp.placeholder="Nome...";dcInp.value=ts.dcName||"";
+      dcInp.oninput=function(){ensureTS(task.id);TS[task.id].dcName=this.value;saveState();};
+      dcInp.onclick=e=>e.stopPropagation();
+      c6.appendChild(dcInp);
+
+      // Col 7: Áreas Owners (só para seção Todos os Benefícios)
+      const c7=document.createElement("div");
+      c7.style.cssText="display:flex;flex-wrap:wrap;gap:3px;align-items:center";
+      if(task.hasOwners){
+        TODOS_OWNERS.forEach(ow=>{
+          const lbl=document.createElement("label");
+          lbl.style.cssText="display:flex;align-items:center;gap:3px;font-size:10px;font-weight:500;cursor:pointer;background:var(--white);border:1px solid var(--g2);border-radius:20px;padding:2px 7px;transition:all .12s;white-space:nowrap;user-select:none";
+          const chk=document.createElement("input");
+          chk.type="checkbox";chk.style.accentColor="var(--nu)";chk.style.cursor="pointer";chk.style.width="11px";chk.style.height="11px";
+          const owKey="ow_"+task.id+"_"+ow;
+          chk.checked=!!(TS[task.id]&&TS[task.id][owKey]);
+          chk.onchange=function(){ensureTS(task.id);TS[task.id][owKey]=this.checked;
+            lbl.style.borderColor=this.checked?"var(--nu)":"var(--g2)";
+            lbl.style.background=this.checked?"var(--nu-lt)":"var(--white)";
+            lbl.style.color=this.checked?"var(--nu)":"";};
+          chk.onclick=e=>e.stopPropagation();
+          if(chk.checked){lbl.style.borderColor="var(--nu)";lbl.style.background="var(--nu-lt)";lbl.style.color="var(--nu)";}
+          lbl.appendChild(chk);lbl.appendChild(document.createTextNode(ow));
+          c7.appendChild(lbl);
+        });
+      } else {
+        c7.innerHTML='<span style="font-size:10px;color:var(--g3)">—</span>';
+      }
+
+      // Col 8: prazo date
+      const c8=document.createElement("div");
+      c8.className="pdt";c8.textContent=prazoD||"—";
+      c8.id="pd-"+task.id;
+
+      // Col 9: situação badge
+      const c9=document.createElement("div");
+      c9.id="pb-"+task.id;c9.innerHTML=pBdg(ts.st,dLeft,task.wu);
+
+      // Col 10: tempo investido (horas)
+      const c10=document.createElement("div");
+      const tInp=document.createElement("input");
+      tInp.className="ti";tInp.type="number";tInp.min="0";tInp.step="0.5";
+      tInp.placeholder="0h";tInp.value=ts.tempo||"";
+      tInp.style.cssText="text-align:center;padding:5px 4px;font-size:11px;";
+      tInp.title="Tempo investido em horas";
+      tInp.oninput=function(){
+        ensureTS(task.id);
+        TS[task.id].tempo=parseFloat(this.value)||0;
+        upKPI();upResumoHoras();saveState();
+      };
+      tInp.onclick=e=>e.stopPropagation();
+      c10.appendChild(tInp);
+
+      // Col 11: link input + go button
+      const c11=document.createElement("div");
+      c11.className="link-wrap";
+      const lInp=document.createElement("input");
+      lInp.className="ti link-inp";lInp.placeholder="https://...";lInp.value=ts.link||"";
+      lInp.title="Cole o link aqui";
+      lInp.oninput=function(){ensureTS(task.id);TS[task.id].link=this.value;const a=c11.querySelector("a");if(a)a.href=this.value||"#";saveState();};
+      lInp.onclick=e=>e.stopPropagation();
+      const lBtn=document.createElement("a");
+      lBtn.className="link-go";lBtn.href=ts.link||"#";lBtn.target="_blank";
+      lBtn.title="Abrir link";lBtn.textContent="↗";
+      lBtn.onclick=e=>{if(!lInp.value){e.preventDefault();}e.stopPropagation();};
+      c11.appendChild(lInp);c11.appendChild(lBtn);
+
+      [c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11].forEach(c=>row.appendChild(c));
+      wrap.appendChild(row);
+      gn++;
+    });
+    box.appendChild(wrap);
+  });
+}
+
+function upChkUI(){
+  const m=gm();
+  const srch=document.querySelector(".srch").value.toLowerCase();
+  TASKS.forEach(t=>{
+    const row=document.getElementById("tr-"+t.id);if(!row)return;
+    const ts=gts(t.id);
+    row.classList.toggle("done",ts.st==="done");
+    const sSel=row.querySelector("select");
+    if(sSel){sSel.value=ts.st;sSel.className="ss "+(ST[ts.st]||ST.pending).cls;}
+    applyNaBlock(row,ts.st==="paused");
+    const prazoD=m?(t.pt==="b"?m.b:m.p):null;
+    const dLeft=daysFor(t,m);
+    const pb=document.getElementById("pb-"+t.id);if(pb)pb.innerHTML=pBdg(ts.st,dLeft,t.wu);
+    const pd2=document.getElementById("pd-"+t.id);if(pd2)pd2.textContent=prazoD||"—";
+    const mF=fil==="all"||(fil==="pending"&&ts.st==="pending")||(fil==="progress"&&ts.st==="progress")||(fil==="done"&&ts.st==="done")||(fil==="late"&&ts.st==="late");
+    const mS=!srch||t.desc.toLowerCase().includes(srch)||t.proc.toLowerCase().includes(srch);
+    row.style.display=(mF&&mS)?"":"none";
+  });
+}
+
+function setSt(id,val,sel){
+  ensureTS(id);TS[id].st=val;
+  sel.className="ss "+(ST[val]||ST.pending).cls;
+  const row=document.getElementById("tr-"+id);
+  if(row){
+    row.classList.toggle("done",val==="done");
+    const t=TASKS.find(t=>t.id===id);const m=gm();
+    const pb=document.getElementById("pb-"+id);if(pb)pb.innerHTML=pBdg(val,t?daysFor(t,m):null,t&&t.wu);
+    // Bloquear/desbloquear campos quando "Não se aplica"
+    applyNaBlock(row,val==="paused");
+  }
+  if(val==="done"){showToast("✅ Etapa concluída!");checkM();}
+  else if(val==="late")showToast("🚨 Etapa marcada como atrasada","red");
+  else if(val==="paused")showToast("⛔ Campos bloqueados — Não se aplica");
+  upKPI();upAlerts(gm());upCat();saveState();
+}
+
+// Bloqueia todos os campos da linha exceto o select de status (col 1 = num, col 2 = desc)
+function applyNaBlock(row,block){
+  // Pega o primeiro select da linha = status (NUNCA bloquear)
+  const statusSel=row.querySelector("select");
+  // Bloqueia todos os outros inputs/selects/links
+  row.querySelectorAll("input,select,a.link-go").forEach(el=>{
+    if(el===statusSel)return; // status sempre liberado
+    el.disabled=block;
+    el.style.opacity=block?"0.3":"";
+    el.style.pointerEvents=block?"none":"";
+  });
+  if(block){
+    row.style.background="var(--g1)";
+    row.title="⛔ Não se aplica — campos desabilitados";
+  }else{
+    row.style.background="";
+    row.title="";
+  }
+}
+
+function checkM(){
+  const s=gSt();
+  if(s.do_===s.tot)showToast("🎉 Fechamento 100% concluído!");
+  else if(s.do_===Math.floor(s.tot/2))showToast("Metade das etapas concluídas!","green");
+}
+
+function togSec(id){
+  COL[id]=!COL[id];
+  const w=document.getElementById("sw-"+id);
+  const cv=document.getElementById("cv-"+id);
+  if(w)w.style.display=COL[id]?"none":"block";
+  if(cv)cv.style.transform=`rotate(${COL[id]?0:90}deg)`;
+}
+
+function setFil(f,btn){
+  fil=f;document.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");upChkUI();
+}
+function filtTasks(){upChkUI();}
+function resetAll(){
+  if(!confirm("Resetar todas as etapas para Pendente?"))return;
+  TS={};renderChk();upAll();showToast("↩ Checklist resetado");
+}
+
+function renderCal(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const cm=today.getMonth()+1;
+  document.getElementById("calG").innerHTML=CAL.map(m=>{
+    const isCur=m.n===cm;
+    function dL(ds){
+      const d=dl(ds);if(d===null)return"";
+      if(d<0)return`<span style="font-size:11px;color:var(--red)">−${Math.abs(d)}d</span>`;
+      if(d===0)return`<span style="font-size:11px;color:var(--red)">Hoje!</span>`;
+      if(d<=5)return`<span style="font-size:11px;color:var(--yellow)">${d}d</span>`;
+      return`<span style="font-size:11px;color:var(--g3)">${d}d</span>`;
+    }
+    const hols=m.h.length?`<div class="cal-hl">${m.h.map(h=>`<div class="cal-hi">📌 ${h}</div>`).join("")}</div>`:"";
+    return`<div class="cal-m${isCur?" cur":""}">
+      <div class="cal-mn"><span>${m.m}</span>${isCur?'<span class="cal-cb">Mês atual</span>':""}</div>
+      <div class="cal-dr g"><div class="cal-di"><div class="cal-dt">Prazo Benefícios</div><div class="cal-dv">${m.b}</div></div>${dL(m.b)}</div>
+      <div class="cal-dr p"><div class="cal-di"><div class="cal-dt">Prazo Folha</div><div class="cal-dv">${m.p}</div></div>${dL(m.p)}</div>
+      ${hols}
+    </div>`;
+  }).join("");
+}
+
+function showToast(msg,type=""){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.className=`toast show ${type}`;
+  setTimeout(()=>t.classList.remove("show"),3000);
+}
+
+// ═══════════════════════════════════════════════════
+// PERSISTÊNCIA — localStorage
+// ═══════════════════════════════════════════════════
+const LS_KEY="pes_ben_state_2026";
+const LS_HIST="pes_ben_history_2026";
+let saveTimer=null;
+
+function saveState(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{
+      const payload={
+        selM:document.getElementById("selM").value,
+        resp:(document.getElementById("inpResp")||{value:""}).value,
+        linkVariacoes:(document.getElementById("linkVariacoes")||{}).value||"",
+        TS:TS,
+        savedAt:new Date().toISOString()
+      };
+      localStorage.setItem(LS_KEY,JSON.stringify(payload));
+      const chip=document.getElementById("saveChip");
+      if(chip){chip.innerHTML='<span style="color:var(--green)">✔ Salvo automaticamente</span>';
+        setTimeout(()=>{chip.innerHTML='<span>💾 Salvo no navegador</span>';},2000);}
+    }catch(e){console.warn("localStorage indisponível",e);}
+  },800);
+}
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(!raw)return;
+    const d=JSON.parse(raw);
+    if(d.selM){document.getElementById("selM").value=d.selM;}
+    if(d.resp&&document.getElementById("inpResp")){document.getElementById("inpResp").value=d.resp;}
+    if(d.linkVariacoes){
+      const el=document.getElementById("linkVariacoes");
+      if(el)el.value=d.linkVariacoes;
+    }
+    if(d.TS){TS=d.TS;}
+    const chip=document.getElementById("saveChip");
+    if(chip&&d.savedAt){
+      const dt=new Date(d.savedAt).toLocaleString("pt-BR");
+      chip.innerHTML=`<span>💾 Último save: ${dt}</span>`;
+    }
+  }catch(e){console.warn("Erro ao carregar estado",e);}
+}
+
+function openVariacoes(e){
+  const url=(document.getElementById("linkVariacoes")||{}).value||"";
+  if(!url){e.preventDefault();showToast("Cole o link da planilha primeiro","red");return;}
+  document.getElementById("btnVariacoes").href=url;
+}
+
+function closeMonth(){
+  const m=gm();
+  if(!m){showToast("Selecione o mês antes de fechar","red");return;}
+  if(!confirm(`Fechar e salvar o mês "${m.m}" no histórico?\n\nOs dados serão gravados e o checklist será resetado para o próximo mês.`))return;
+
+  // Montar snapshot
+  const s=gSt();
+  const pct=s.active>0?Math.round((s.do_/s.active)*100):0;
+  const totalH=TASKS.reduce((acc,t)=>acc+(parseFloat((TS[t.id]||{}).tempo)||0),0);
+
+  const snapshot={
+    mes:m.m,
+    benefitCutoff:m.b,
+    payrollCutoff:m.p,
+    closedAt:new Date().toISOString(),
+    responsavel:(document.getElementById("inpResp")||{value:"—"}).value||"—",
+    stats:{pe:s.pe,pr:s.pr,do_:s.do_,la:s.la,na:s.na,tot:s.tot,active:s.active,pct},
+    totalHoras:totalH,
+    tasks:TASKS.map(t=>{
+      const ts=gts(t.id);
+      return{
+        id:t.id,proc:t.proc,desc:t.desc,
+        st:ts.st,resp:ts.resp||"",
+        dcChecked:!!ts.dcChecked,dcName:ts.dcName||"",
+        tempo:parseFloat(ts.tempo)||0,
+        link:ts.link||""
+      };
+    })
+  };
+
+  // Salvar no histórico
+  try{
+    const raw=localStorage.getItem(LS_HIST);
+    const hist=raw?JSON.parse(raw):[];
+    // Remove entrada do mesmo mês se existir
+    const idx=hist.findIndex(h=>h.mes===m.m);
+    if(idx>=0)hist.splice(idx,1);
+    hist.unshift(snapshot); // mais recente primeiro
+    localStorage.setItem(LS_HIST,JSON.stringify(hist));
+    // Limpar estado atual
+    TS={};
+    localStorage.removeItem(LS_KEY);
+    renderChk();upAll();
+    showToast(`📦 "${m.m}" salvo no histórico!`,"green");
+    renderHistory();
+  }catch(e){showToast("Erro ao salvar no histórico","red");}
+}
+
+function renderHistory(){
+  const container=document.getElementById("histContainer");
+  if(!container)return;
+  let hist=[];
+  try{const r=localStorage.getItem(LS_HIST);if(r)hist=JSON.parse(r);}catch(e){}
+
+  if(hist.length===0){
+    container.innerHTML=`<div style="text-align:center;padding:48px;color:var(--g4)">
+      <div style="font-size:32px;margin-bottom:12px">📭</div>
+      <div style="font-size:14px;font-weight:500">Nenhum fechamento registrado ainda</div>
+      <div style="font-size:12px;margin-top:4px">Use "Fechar mês" no Resumo para salvar o primeiro registro</div>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML=hist.map((h,i)=>{
+    const dt=new Date(h.closedAt).toLocaleString("pt-BR");
+    const pct=h.stats.pct;
+    const barColor=pct===100?"var(--green)":pct>=50?"var(--yellow)":"var(--red)";
+    // Por processo
+    const byProc={};
+    h.tasks.forEach(t=>{
+      if(!byProc[t.proc])byProc[t.proc]={done:0,na:0,tot:0,h:0,resp:new Set()};
+      byProc[t.proc].tot++;
+      if(t.st==="done")byProc[t.proc].done++;
+      if(t.st==="paused")byProc[t.proc].na++;
+      byProc[t.proc].h+=t.tempo||0;
+      if(t.resp)byProc[t.proc].resp.add(t.resp);
+    });
+    const procRows=Object.entries(byProc).map(([proc,d])=>`
+      <tr>
+        <td style="font-size:12px;padding:6px 10px;border-bottom:1px solid var(--g2)">${proc}</td>
+        <td style="text-align:center;font-size:12px;padding:6px 10px;border-bottom:1px solid var(--g2);color:var(--green);font-weight:600">${d.done}</td>
+        <td style="text-align:center;font-size:12px;padding:6px 10px;border-bottom:1px solid var(--g2);color:var(--g4)">${d.na}</td>
+        <td style="text-align:center;font-size:12px;padding:6px 10px;border-bottom:1px solid var(--g2);font-weight:600">${d.tot}</td>
+        <td style="text-align:center;font-size:12px;padding:6px 10px;border-bottom:1px solid var(--g2);color:var(--teal);font-weight:600">${fmtH(d.h)}</td>
+        <td style="font-size:11px;padding:6px 10px;border-bottom:1px solid var(--g2);color:var(--g4)">${[...d.resp].join(", ")||"—"}</td>
+      </tr>`).join("");
+
+    return`<div class="card" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:700;color:var(--black)">${h.mes}</div>
+          <div style="font-size:11px;color:var(--g4);margin-top:2px">Fechado em ${dt} · Responsável: ${h.responsavel}</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--green-lt);color:#1A7A3D;border:1px solid #82D9A0">✅ ${h.stats.do_} concluídas</span>
+          <span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--nu-lt);color:var(--nu);border:1px solid var(--nu-md)">⏱ ${fmtH(h.totalHoras)}</span>
+          ${h.stats.la>0?`<span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--red-lt);color:var(--red);border:1px solid #FDCDD0">🚨 ${h.stats.la} atrasadas</span>`:""}
+          <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:${pct===100?"var(--green-lt)":"var(--yellow-lt)"};color:${pct===100?"#1A7A3D":"#92580A"};">${pct}% concluído</span>
+        </div>
+      </div>
+      <!-- barra de progresso -->
+      <div style="height:6px;background:var(--g2);border-radius:3px;overflow:hidden;margin-bottom:14px">
+        <div style="height:100%;width:${pct}%;background:${barColor};border-radius:3px;transition:width .5s"></div>
+      </div>
+      <!-- cut-offs -->
+      <div style="display:flex;gap:10px;margin-bottom:14px">
+        <div style="flex:1;background:var(--green-lt);border:1px solid #82D9A0;border-radius:var(--rs);padding:8px 12px">
+          <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1A7A3D">Prazo Benefícios</div>
+          <div style="font-size:14px;font-weight:700;color:var(--green)">${h.benefitCutoff}</div>
+        </div>
+        <div style="flex:1;background:var(--nu-lt);border:1px solid var(--nu-md);border-radius:var(--rs);padding:8px 12px">
+          <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--nu)">Prazo Folha</div>
+          <div style="font-size:14px;font-weight:700;color:var(--nu)">${h.payrollCutoff}</div>
+        </div>
+      </div>
+      <!-- tabela por processo -->
+      <table style="width:100%;border-collapse:collapse">
+        <thead><tr style="background:var(--g1)">
+          <th style="text-align:left;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g4);border-bottom:1.5px solid var(--g2)">Processo</th>
+          <th style="text-align:center;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g4);border-bottom:1.5px solid var(--g2)">Concluído</th>
+          <th style="text-align:center;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g4);border-bottom:1.5px solid var(--g2)">N/A</th>
+          <th style="text-align:center;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g4);border-bottom:1.5px solid var(--g2)">Total</th>
+          <th style="text-align:center;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g4);border-bottom:1.5px solid var(--g2)">Horas</th>
+          <th style="text-align:left;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g4);border-bottom:1.5px solid var(--g2)">Responsáveis</th>
+        </tr></thead>
+        <tbody>${procRows}</tbody>
+      </table>
+    </div>`;
+  }).join("");
+}
+
+function clearHistory(){
+  if(!confirm("Apagar TODO o histórico de fechamentos? Esta ação não pode ser desfeita."))return;
+  try{localStorage.removeItem(LS_HIST);}catch(e){}
+  renderHistory();
+  showToast("🗑 Histórico apagado");
+}
+
+// ═══════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════════════
+init();
+</script>
+</div><!-- /appContent -->
+</body>
+</html>
